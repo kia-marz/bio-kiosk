@@ -1,0 +1,14 @@
+{
+  "name": "kiosk",
+  "private": true,
+  "type": "module",
+  "description": "A link-in-bio page that's also a little store, on your own website.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --tips && npx wrangler@4 pages dev dist",
+    "check": "node test/smoke.mjs",
+    "deploy": "node build.mjs --launch && npx wrangler@4 pages deploy dist --branch main"
+  },
+  "engines": { "node": ">=18" }
+}

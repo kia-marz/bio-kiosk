@@ -1,0 +1,74 @@
+{
+  "site": {
+    "owner": "Your Name",
+    "icon": "avatar.jpg",
+    "contact": { "label": "Instagram", "url": "https://www.instagram.com/yourhandle/" },
+    "footer": {
+      "follow": "I add new things here all the time. Follow me so you're the first to know.",
+      "subscribe": "Or get an email when I launch something new."
+    },
+    "tracking": "basic",
+    "tips": { "on": false, "amounts": [1, 5], "min": 1, "currency": "usd" }
+  },
+  "brands": [
+    {
+      "slug": "",
+      "name": "Your Name",
+      "image": "avatar.jpg",
+      "headline": "One line about what you do.",
+      "intro": "A second line that tells people why they're here.",
+      "links": [
+        { "type": "instagram", "detail": "@yourhandle", "url": "https://www.instagram.com/yourhandle/" },
+        { "type": "tiktok", "detail": "@yourhandle", "url": "https://www.tiktok.com/@yourhandle" },
+        { "type": "youtube", "detail": "@yourhandle", "url": "https://www.youtube.com/@yourhandle" }
+      ],
+      "products": [
+        {
+          "id": "free-guide",
+          "title": "My free guide",
+          "text": "A free download. People can leave their name and email, and a tip.",
+          "image": "guide.jpg",
+          "price": 0,
+          "cta": "Get it free",
+          "file": "example-guide.zip",
+          "button": "Download the guide",
+          "needs": ["Anything people should know before they download it."]
+        },
+        {
+          "id": "course",
+          "title": "Something you sell elsewhere",
+          "text": "A card can link anywhere: Amazon, Gumroad, a booking page.",
+          "image": "course.jpg",
+          "price": 19,
+          "was": 29,
+          "cta": "See it on Amazon",
+          "href": "https://www.amazon.com/"
+        },
+        {
+          "id": "second-brand",
+          "title": "My other brand",
+          "text": "Every brand gets its own page at yoursite.com/brandname.",
+          "cta": "Visit",
+          "href": "/second-brand/"
+        },
+        {
+          "id": "soon",
+          "title": "Coming soon",
+          "text": "A greyed-out card for something that isn't ready.",
+          "cta": "Coming soon",
+          "soon": true
+        }
+      ]
+    },
+    {
+      "slug": "second-brand",
+      "aliases": ["brand2"],
+      "name": "My Other Brand",
+      "headline": "A second brand with its own page.",
+      "intro": "Same site, same code. Add as many as you like.",
+      "links": [
+        { "type": "instagram", "detail": "@otherbrand", "url": "https://www.instagram.com/otherbrand/" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+name = "kiosk"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kiosk"
+database_id = "PASTE-YOUR-DATABASE-ID-HERE" # from: npx wrangler@4 d1 create kiosk
