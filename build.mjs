@@ -27,7 +27,7 @@ const MAX = 25 * 1024 * 1024; // Cloudflare Pages limit for one file
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => `$${Number.isInteger(+n) ? n : (+n).toFixed(2)}`;
 const errors = errors0, warnings = [];
-const RESERVED = ['api', 'thanks', 'privacy', 'downloads', 'assets'];
+const RESERVED = ['api', 'go', 'thanks', 'privacy', 'downloads', 'assets'];
 
 const seen = new Set();
 for (const b of brands) for (const s of [b.slug, ...(b.aliases ?? [])]) {
@@ -54,7 +54,8 @@ for (const b of brands) {
     }
   }
 }
-if (site.footer?.note && !/^https:\/\//.test(site.footer.note.url ?? '')) errors.push('site.footer.note needs a url that starts with https://');
+for (const [k, v] of Object.entries(site.go ?? {})) if (!/^[a-z0-9-]+$/.test(k) || !/^https:\/\//.test(v)) errors.push(`site.go.${k} needs a lowercase name and a link that starts with https://`);
+if (site.footer?.note && !/^(https:\/\/|\/)/.test(site.footer.note.url ?? '')) errors.push('site.footer.note needs a url that starts with https:// or /');
 if (errors.length) { console.error('NOT BUILT\n- ' + errors.join('\n- ')); process.exit(1); }
 
 const page = ({ title, desc, body, data = {} }) => `<!doctype html>
@@ -97,7 +98,7 @@ const subscribe = b => F.subscribe ? `<form class="sub" id="sub" action="/api/si
 <p class="sub-ok" id="subscribed">You're subscribed. Thanks!</p>` : '';
 const foot = (b, o = {}) => `<footer>
 ${b && (F.note || F.follow || F.subscribe) ? `<div class="more">
-${F.note ? `<div class="note">${F.note.title ? `<h2>${esc(F.note.title)}</h2>` : ''}<p>${esc(F.note.text)}</p><a class="button alt" href="${esc(F.note.url)}" rel="noopener sponsored" data-t="footer:note">${esc(F.note.label)}</a>${F.note.disclose ? `<p class="disclose">${esc(F.note.disclose)}</p>` : ''}</div>` : ''}
+${F.note ? `<div class="note">${F.note.title ? `<h2>${esc(F.note.title)}</h2>` : ''}<p>${esc(F.note.text)}</p><a class="button alt" href="${esc(F.note.url)}" rel="sponsored" data-t="footer:note">${esc(F.note.label)}</a>${F.note.disclose ? `<p class="disclose">${esc(F.note.disclose)}</p>` : ''}</div>` : ''}
 ${F.follow ? `<div class="follow"><h2>${esc(F.followTitle ?? 'Follow along')}</h2><p>${esc(F.follow)}</p>${socials({ links: ownerLinks() })}</div>` : ''}
 ${o.form === false ? '' : subscribe(b)}
 </div>` : ''}
@@ -140,7 +141,7 @@ const card = (b, p) => {
   const btns = !p.soon && p.buttons?.length
     ? `<div class="buttons">${p.buttons.map((x, i) => button(`${p.id}:${i}`, x.file ? `${home(b)}${p.id}/` : x.href, x.label, i ? 'button alt' : 'button')).join('')}</div>`
     : p.links?.length ? socials({ links: p.links }).replace('class="socials"', 'class="socials in-card"').replace(/data-t="social:/g, `data-t="card:${esc(p.id)}:`)
-    : to ? button(p.id, to, p.cta) : `<span class="button off">${esc(p.cta ?? 'Coming soon')}</span>`;
+    : to ? button(p.id, to, p.cta) : p.soon || p.cta ? `<span class="button off">${esc(p.cta ?? 'Coming soon')}</span>` : '';
   const top = p.challenge
     ? `<div class="top"><div><h2>${esc(p.title)}</h2>${p.text ? `<p>${esc(p.text)}</p>` : ''}</div></div>\n${challenge(p.challenge)}`
     : `<div class="top">${thumb(p)}<div><h2>${esc(p.title)}</h2>${p.text ? `<p>${esc(p.text)}</p>` : ''}${price(p)}</div></div>`;
@@ -227,7 +228,7 @@ const banner = `/*! ${NOTICE} */\n`;
 writeFileSync(at('dist/assets/app.js'), banner + readFileSync(at('src/app.js'), 'utf8'));
 writeFileSync(at('dist/assets/style.css'), banner + readFileSync(at('src/style.css'), 'utf8') + themeCss);
 for (const b of brands) for (const p of b.products ?? []) if (p.ready) { mkdirSync(at('dist/downloads'), { recursive: true }); cpSync(at('downloads', p.file), at('dist/downloads', p.file)); }
-writeFileSync(at('dist/_routes.json'), JSON.stringify({ version: 1, include: ['/api/*'], exclude: [] }));
+writeFileSync(at('dist/_routes.json'), JSON.stringify({ version: 1, include: ['/api/*', '/go/*'], exclude: [] }));
 // Old or short addresses (aliases) lead to the brand's page.
 writeFileSync(at('dist/_redirects'), brands.flatMap(b => (b.aliases ?? []).flatMap(a => [`/${a} /${b.slug}/ 301`, `/${a}/* /${b.slug}/:splat 301`])).join('\n') + '\n');
 writeFileSync(at('dist/_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/downloads/*\n  Content-Disposition: attachment\n  X-Robots-Tag: noindex\n`);
