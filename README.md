@@ -116,8 +116,8 @@ The small "Made with Kiosk" line under the footer comes from `kiosk.json` and li
 
 ## License
 
-Free for personal use and for small businesses (fewer than 100 people and under about $1 million a year in revenue), under the [PolyForm Small Business License 1.0.0](https://polyformproject.org/licenses/small-business/1.0.0). See `LICENSE`. The license requires keeping the `Required Notice` line wherever the code goes. The build adds it to the top of the page's script and styles for you. Bigger companies need a separate license: ask Kia Marz at https://kiamarz.pages.dev.
+Free for personal use and for small businesses (fewer than 100 people and under about $1 million a year in revenue), under the [PolyForm Small Business License 1.0.0](https://polyformproject.org/licenses/small-business/1.0.0). See `LICENSE`. The license requires keeping the `Required Notice` line wherever the code goes. The build adds it to the top of the page's script and styles for you. Bigger companies need a separate license: ask Kia Marz at https://kiamarz.com.
 
 The Poppins font is under the SIL Open Font License, see `assets/FONT-LICENSE.txt`.
 
-Made by [Kia Marz](https://kiamarz.pages.dev). Follow along: [TikTok](https://www.tiktok.com/@kia.marz) · [Instagram](https://www.instagram.com/kia.marzz/)
+Made by [Kia Marz](https://kiamarz.com). Follow along: [TikTok](https://www.tiktok.com/@kia.marz) · [Instagram](https://www.instagram.com/kia.marzz/)
