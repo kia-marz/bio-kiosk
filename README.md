@@ -39,13 +39,13 @@ You need Node.js 18 or newer and a free Cloudflare account.
 npx wrangler@4 login
 npx wrangler@4 d1 create kiosk                    # copy the database_id into wrangler.toml
 npx wrangler@4 d1 execute kiosk --remote --file schema.sql
-node build.mjs
+node build.mjs --launch                           # --launch refuses to build if a download file is missing
 npx wrangler@4 pages project create kiosk --production-branch main
 npx wrangler@4 pages deploy dist --project-name kiosk --branch main
 ```
-Your page is at `https://kiosk.pages.dev` (or whatever name you picked). To use your own domain: Cloudflare dashboard > Workers & Pages > your project > Custom domains.
+Use your own project name in place of `kiosk` everywhere, and set the same name as `name` and `database_name` in `wrangler.toml`. Your page is at `https://<name>.pages.dev`. To use your own domain: Cloudflare dashboard > Workers & Pages > your project > Custom domains.
 
-Preview on your computer: `node build.mjs && npx wrangler@4 pages dev dist`, then open http://localhost:8788
+Preview on your computer: `npx wrangler@4 d1 execute kiosk --local --file schema.sql` once, then `node build.mjs && npx wrangler@4 pages dev dist`, and open http://localhost:8788
 
 ## Changing it
 

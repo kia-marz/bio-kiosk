@@ -17,7 +17,7 @@ You're helping a person put their own Kiosk online: a link-in-bio page that's al
 6. Do they run more than one brand or channel? Each gets its own page at `/brandname`.
 7. Tips: yes or no. Either way, leave `site.tips.on` as `false` for now. A yes is switched on in step 6, after Stripe is connected; switched on earlier, the tip button only shows an error.
 8. Tracking: explain `off`, `basic` (default, no IP address) and `detailed` (IP, browser, city) from README > Privacy. If they're unsure, use `basic`. Suggest `detailed` only if they really want city-level numbers, and mention that visitors in the EU or UK may have to agree to it first, so `basic` is the safer choice there.
-9. Colours: it starts in neutral off-black and silver. Ask if they want their own. Usually two colours do it: an accent (names, prices) and a button colour. Put them in `site.colors` (README > Changing it), and check the button words are still easy to read; set `buttonText` if not.
+9. Colours: it starts in neutral off-black and silver. Ask if they want their own. Usually two colours do it: an accent (names, prices) and a button colour. Put them in `site.colors` (README > Changing it), and make sure the button words stay easy to read: on a light button colour set `buttonText` to a dark colour, on a dark one to a light colour (aim for a contrast ratio of 4.5:1 or more).
 10. A name for their site project (lowercase, like `jane-store`). It becomes `jane-store.pages.dev`.
 
 ## 3. Fill it in
@@ -25,13 +25,14 @@ You're helping a person put their own Kiosk online: a link-in-bio page that's al
 - Copy their pictures into `assets/` and files into `downloads/`. Delete the example images (`avatar.jpg`, `guide.jpg`, `course.jpg`) and `example-guide.zip` once nothing uses them. Keep `poppins-600.woff2` and `FONT-LICENSE.txt`.
 - Set `name` and `database_name` in `wrangler.toml` to their project name.
 - Run `node test/smoke.mjs` (it builds the site too). Fix anything marked FAIL. The note about the database id is expected until step 4.
-- Preview: `npx wrangler@4 pages dev dist` and have them open http://localhost:8788 on their computer. The first run downloads wrangler and prints a lot; that's normal. Change things until they like it, running `node build.mjs` after each change. Ctrl+C stops the preview.
+- Preview: first set up the local test database once with `npx wrangler@4 d1 execute <project> --local --file schema.sql` (without it, test signups fail with "no such table"). Then `npx wrangler@4 pages dev dist` and have them open http://localhost:8788 on their computer. If that port is busy, add `--port 8789` and use that number. The first run downloads wrangler and prints a lot; that's normal. Change things until they like it, running `node build.mjs` after each change. Ctrl+C stops the preview.
 
 ## 4. Put it online
 They need Node.js 18+ (`node -v`; if missing, help them install it from nodejs.org).
 ```
 npx wrangler@4 login                                   # opens their browser; they sign in to Cloudflare
 npx wrangler@4 d1 create <project>                     # copy the database_id it prints into wrangler.toml yourself (don't ask them to)
+node test/smoke.mjs                                    # rerun: the database id note should be gone
 npx wrangler@4 d1 execute <project> --remote --file schema.sql
 node build.mjs --launch
 npx wrangler@4 pages project create <project> --production-branch main
