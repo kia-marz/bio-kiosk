@@ -5,7 +5,7 @@
     "contact": { "label": "Instagram", "url": "https://www.instagram.com/yourhandle/" },
     "footer": {
       "follow": "I add new things here all the time. Follow me so you're the first to know.",
-      "subscribe": "Or get an email when I launch something new."
+      "subscribe": "I'll email you when I launch something new."
     },
     "tracking": "basic",
     "tips": { "on": false, "amounts": [1, 5], "min": 1, "currency": "usd" }

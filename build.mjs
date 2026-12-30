@@ -83,7 +83,7 @@ const WHY = site.why ?? 'Your data is never sold. It\'s used only to tell you ab
 const F = site.footer ?? {};
 const ownerLinks = () => brands.find(x => x.slug === '')?.links ?? [];
 const subscribe = b => F.subscribe ? `<form class="sub" id="sub" action="/api/signup" method="post" novalidate>
-<p class="sub-head">${esc(F.subscribe)}</p>
+<h2 class="sub-head">${esc(F.subscribeTitle ?? 'Get new launches by email')}</h2><p>${esc(F.subscribe)}</p>
 <input type="hidden" name="brand" value="${esc(b?.slug ?? '')}"><input type="hidden" name="product" value="updates">
 <label for="sub-name">Name</label>
 <input id="sub-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name">
@@ -97,8 +97,8 @@ const subscribe = b => F.subscribe ? `<form class="sub" id="sub" action="/api/si
 <p class="sub-ok" id="subscribed">You're subscribed. Thanks!</p>` : '';
 const foot = (b, o = {}) => `<footer>
 ${b && (F.note || F.follow || F.subscribe) ? `<div class="more">
-${F.note ? `<div class="note"><p>${esc(F.note.text)}</p><a class="button alt" href="${esc(F.note.url)}" rel="noopener sponsored" data-t="footer:note">${esc(F.note.label)}</a>${F.note.disclose ? `<p class="disclose">${esc(F.note.disclose)}</p>` : ''}</div>` : ''}
-${F.follow ? `<div class="follow"><p>${esc(F.follow)}</p>${socials({ links: ownerLinks() })}</div>` : ''}
+${F.note ? `<div class="note">${F.note.title ? `<h2>${esc(F.note.title)}</h2>` : ''}<p>${esc(F.note.text)}</p><a class="button alt" href="${esc(F.note.url)}" rel="noopener sponsored" data-t="footer:note">${esc(F.note.label)}</a>${F.note.disclose ? `<p class="disclose">${esc(F.note.disclose)}</p>` : ''}</div>` : ''}
+${F.follow ? `<div class="follow"><h2>${esc(F.followTitle ?? 'Follow along')}</h2><p>${esc(F.follow)}</p>${socials({ links: ownerLinks() })}</div>` : ''}
 ${o.form === false ? '' : subscribe(b)}
 </div>` : ''}
 <nav class="legal">${b?.slug === '' ? '' : `<a href="/">${esc(site.owner)}</a>`}<a href="/privacy/">Privacy</a></nav>
@@ -154,7 +154,7 @@ const tipBox = () => tips ? `<div class="tip" data-min="${tips.min}" hidden>
 <div class="tip-panel" id="tip-panel" hidden>
 <p>It's free. If it helps you, a tip helps me make more.</p>
 <div class="chips" role="group" aria-label="Tip amount">${tips.amounts.map((a, i) => `<button type="button" class="chip" data-amount="${a}" aria-pressed="${i === 0}">${money(a)}</button>`).join('')}<button type="button" class="chip" data-amount="custom" aria-pressed="false">Custom</button></div>
-<label class="custom" hidden><span>Amount in dollars</span><input type="number" inputmode="decimal" min="${tips.min}" max="500" step="0.01" placeholder="${money(tips.min + 2)}" name="tip"></label>
+<label class="custom" hidden><span>Amount in dollars</span><input type="number" inputmode="decimal" min="${tips.min}" max="500" step="0.01" value="${tips.custom ?? tips.amounts.at(-1)}" name="tip"></label>
 <button type="button" class="tip-go">Tip ${money(tips.amounts[0])}</button>
 <p class="tip-msg" role="status"></p>
 <div class="tip-pay" hidden></div>
